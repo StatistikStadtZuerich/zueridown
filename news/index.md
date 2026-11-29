@@ -2,6 +2,45 @@
 
 ## zueridown (development version)
 
+- zueridown requires R \>= 4.0.
+
+- In two-column reports, the rules around a figure caption span the
+  column instead of the page width.
+
+- New RStudio template “zueridown two-column document with graphics”, a
+  two-column report with figures and captions.
+
+- [`cd_format_date()`](https://statistikstadtzuerich.github.io/zueridown/reference/cd_format_date.md)
+  writes German dates by default, as documented, such as
+  `1. Januar 2024`, and no longer needs a German locale. Language codes
+  with an underscore, such as `"de_CH"`, count as German.
+
+- [`cd_knit_chunk_opts()`](https://statistikstadtzuerich.github.io/zueridown/reference/cd_knit_chunk_opts.md)
+  passes its arguments `fig.pos`, `cache`, `message`, `echo` and `tidy`
+  on to knitr, instead of ignoring them.
+
+- Inline R code in `header-includes` is evaluated again, instead of
+  reaching LaTeX verbatim.
+
+- A font folder whose path LaTeX cannot handle, such as
+  `OneDrive - Acme, Inc` with its `,`, now stops the render with an
+  error that names the folder.
+  [`?zueridown`](https://statistikstadtzuerich.github.io/zueridown/reference/zueridown.md)
+  lists the characters, which also apply to the folder where the package
+  is installed.
+
+- The message about a missing preferred font names the missing font
+  files if only some of its faces are found. If the option
+  `zueridown.font_path` names several folders, the message about a
+  missing font lists them all instead of failing.
+
+- With LuaLaTeX, a font named in the document is also found in the TeX
+  installation. A face in `mainfontoptions` given as a font file with
+  its folder, such as `BoldFont=fonts/Bold.otf`, no longer counts as
+  missing. A font file named in `mainfont` is not looked up in the
+  `zueridown.font_path` folder: give its folder as `Path=` in
+  `mainfontoptions`.
+
 - The licensed font is now also found when it is installed for the
   current user on Windows, and it is then loaded from its files. The
   files must be named after the font’s faces, such as
@@ -39,9 +78,6 @@
 - Documents with `twocolumn: true` no longer warn “Package multicol
   Warning: May not work with the twocolumn option”. `multicols` is still
   available in two-column documents.
-
-- The documentation is generated with roxygen2 8, which drops
-  `RoxygenNote` from `DESCRIPTION`. The help pages are unchanged.
 
 - The help pages use Markdown, so backticks and links render properly.
 

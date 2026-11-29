@@ -20,7 +20,8 @@ cd_format_date(date, lang = default(rmarkdown::metadata$lang, "de_CH"))
 
   Language code. Defaults to the document's `lang` metadata field,
   falling back to `"de_CH"`. German is used for `"german"`, `"de-DE"`
-  and `"de-CH"`; any other value yields the English format.
+  and `"de-CH"`, also spelled with an underscore as in `"de_CH"`; any
+  other value yields the English format.
 
 ## Value
 

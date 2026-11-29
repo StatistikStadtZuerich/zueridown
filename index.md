@@ -85,13 +85,24 @@ It is enough to install it for the current user, for example in Settings
 \> Personalization \> Fonts on Windows. If you cannot install fonts,
 copy the font files, named like `HelveticaNeueLTPro-Md.otf` or `.ttf`,
 to a folder and set `options(zueridown.font_path = "<folder>")`, for
-example in `.Rprofile`. Without the font, `zueridown` uses TeX Gyre
-Heros, a free Helvetica clone that ships with the package, and a message
-says how to install fonts. The message is shown at the start and at the
-end of the render, and again in the same R session only if its advice
-changes. A document can set another font in its `mainfont` field, and a
-user in the option `zueridown.mainfont`, see
+example in `.Rprofile`. The path of that folder, and on Windows of the
+folder of the fonts installed for the current user, must not contain `,`
+`=` `%` `#` `{` `}` `[` `]` `"` or `:`, except for the `:` of a Windows
+drive letter. A folder such as `OneDrive - Acme, Inc` (with `,`) stops
+the render with an error when the font is loaded from it. The same
+applies to the folder where R installs `zueridown`, which holds TeX Gyre
+Heros; its path must also never contain `#` or `:`, which stops every
+render. Without the font, `zueridown` uses TeX Gyre Heros, a free
+Helvetica clone that ships with the package, and a message says how to
+install fonts. The message is shown at the start and at the end of the
+render, and again in the same R session only if its advice changes. A
+document can set another font in its `mainfont` field, and a user in the
+option `zueridown.mainfont`, see
 [`?zueridown`](https://statistikstadtzuerich.github.io/zueridown/reference/zueridown.md).
+A font file named in `mainfont` or the option `zueridown.mainfont` is
+not looked up in the `zueridown.font_path` folder: it must be in the
+folder of the document or in the TeX installation, or have its folder in
+`Path=` in `mainfontoptions`.
 
 ## Basic Template
 
@@ -110,6 +121,7 @@ Click `From Template` and select one of the templates:
 - `zueridown document with bibliography and glossary`.
 - `zueridown document with bibliography and without glossary`
 - `zueridown document without glossary and bibliography`
+- `zueridown two-column document with graphics`
 
 ![Screenshot showing dialoge to select form template and then choose a
 zueridown template](reference/figures/zueridown_tplt.png)
