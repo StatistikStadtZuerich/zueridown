@@ -1,5 +1,8 @@
 # zueridown (development version)
 
+* The visual snapshot tests render hand-written German sample reports,
+  with column wrapping and a page break in two columns, full-width tables, and the photo cover on its own page.
+
 * zueridown requires R >= 4.0.
 
 * In two-column reports, the rules around a figure caption span the column instead of the page width.

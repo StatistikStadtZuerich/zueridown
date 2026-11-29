@@ -1,0 +1,136 @@
+---
+title           : "Unterwegs in Zürich"
+subtitle        : "Mobilität 2025"
+author          : "Statistik Stadt Zürich"
+date            : "1. Januar 2026"
+twocolumn       : true
+lang            : de-DE
+numbersections  : true
+output          : zueridown::zueridown
+---
+
+```{r setup, include = FALSE}
+library(knitr)
+library(kableExtra)
+library(zueridown)
+cd_knit_chunk_opts()
+```
+
+```{r footer}
+cd_footer(foot_text = "Statistik Stadt Zürich | Unterwegs in Zürich")
+```
+
+# Überblick
+
+Wer in Zürich unterwegs ist, nimmt immer häufiger das Velo oder geht zu Fuss.
+Der Anteil des Autos an allen zurückgelegten Wegen ist in den letzten zehn Jahren stetig gesunken.
+Dieser Bericht zeigt, wie sich die Wahl der Verkehrsmittel verändert hat
+und welche Rolle die Distanz und das Alter dabei spielen.^[Alle Zahlen in diesem Bericht sind Beispieldaten.]
+
+## Velo und Fuss legen zu
+
+Grafik \ref{fig:velo} zeigt den Anteil der Wege, die mit dem Velo zurückgelegt wurden.
+Er hat sich seit 2015 fast verdoppelt.
+Besonders stark war der Zuwachs in den Jahren 2020 und 2021,
+als viele Menschen vom öffentlichen Verkehr auf das Velo umgestiegen sind.
+
+::::: {.fig data-latex=""}
+```{r velo, results = "asis"}
+cd_caption_subcaption(
+  "Anteil der Velowege",
+  "In Prozent aller Wege",
+  "fig:velo"
+)
+jahr <- 2015:2025
+anteil <- c(8, 8.5, 9, 9.5, 10, 12.5, 13.5, 14, 14.5, 15, 15.5)
+par(mar = c(4, 4, 1, 1), las = 1)
+plot(
+  jahr, anteil,
+  type = "b", pch = 19, col = "#293380", lwd = 2, ylim = c(0, 16),
+  xlab = "Jahr", ylab = "Prozent", bty = "l"
+)
+grid(nx = NA, ny = NULL, col = "grey85", lty = 1)
+```
+:::::
+
+Auch der Fussverkehr hat zugenommen.
+Heute wird gut jeder dritte Weg ganz zu Fuss zurückgelegt.
+Die meisten dieser Wege sind kürzer als einen Kilometer
+und führen zum Einkaufen, zur Schule oder zu einer Haltestelle.
+
+Der öffentliche Verkehr bleibt das wichtigste Verkehrsmittel für längere Wege.
+Tram, Bus und S-Bahn tragen zusammen gut ein Viertel aller Wege.
+Nach einem deutlichen Rückgang in den Jahren 2020 und 2021
+hat die Nachfrage wieder fast das frühere Niveau erreicht.
+
+## Wahl nach Distanz
+
+Wie stark die Wahl des Verkehrsmittels von der Distanz abhängt, zeigt Tabelle \ref{tab:distanz}.
+Kurze Wege werden überwiegend zu Fuss zurückgelegt,
+während auf Wegen über fünf Kilometer der öffentliche Verkehr und das Auto dominieren.
+
+```{r distanz, results = "asis"}
+distanz <- data.frame(
+  Distanz = c("unter 1 km", "1 bis 5 km", "über 5 km"),
+  Fuss = c(78, 24, 2),
+  Velo = c(9, 25, 12),
+  OeV = c(8, 34, 52),
+  Auto = c(5, 17, 34)
+)
+kable(
+  distanz,
+  format = "latex",
+  booktabs = TRUE,
+  col.names = c("Distanz", "Fuss", "Velo", "ÖV", "Auto"),
+  caption = "Verkehrsmittel nach Distanz, in Prozent",
+  label = "distanz",
+  linesep = ""
+) %>%
+  kable_styling(full_width = TRUE, latex_options = "HOLD_position") %>%
+  column_spec(1, width = "5em") %>%
+  full_width_tabular()
+```
+
+Das Velo ist vor allem auf mittleren Distanzen beliebt.
+Zwischen einem und fünf Kilometern wird jeder vierte Weg mit dem Velo gefahren.
+Auf diesen Strecken ist das Velo in der Stadt oft schneller als das Auto oder das Tram.
+
+## Wahl nach Alter
+
+Junge Erwachsene sind besonders oft mit dem Velo unterwegs,
+ältere Menschen häufiger zu Fuss und mit dem öffentlichen Verkehr.
+Grafik G-2 zeigt den Anteil der Velowege nach Altersgruppe.
+
+```{r alter, fig.cap = "Anteil der Velowege nach Altersgruppe, in Prozent"}
+alter <- c("18–29", "30–44", "45–64", "65+")
+velo <- c(21, 19, 14, 6)
+par(mar = c(4, 4, 1, 1), las = 1)
+barplot(
+  velo,
+  names.arg = alter, col = "#293380", border = NA, ylim = c(0, 25),
+  xlab = "Altersgruppe", ylab = "Prozent"
+)
+```
+
+Bei den über 65-Jährigen ist der Anteil des Velos am kleinsten.
+Er hat sich aber auch in dieser Gruppe seit 2015 verdoppelt,
+nicht zuletzt dank Elektrovelos, die längere und steilere Strecken erleichtern.
+
+# Datengrundlage
+
+Die Angaben stammen aus einer Befragung von rund 5000 Personen,
+die in der Stadt Zürich wohnen.
+Sie gaben an, welche Wege sie an einem Stichtag zurückgelegt
+und welche Verkehrsmittel sie dafür benutzt haben.
+Ein Weg kann mehrere Etappen haben, zum Beispiel zu Fuss zur Haltestelle und weiter mit dem Tram.
+Gezählt wird jeweils das Verkehrsmittel, mit dem die längste Etappe zurückgelegt wurde.
+
+# Ausblick
+
+Die Stadt Zürich will den Anteil des Velo- und Fussverkehrs weiter erhöhen.
+Neue Velovorzugsrouten sollen sichere und schnelle Verbindungen zwischen den Quartieren schaffen.
+Ob diese Massnahmen wirken, wird die nächste Befragung zeigen,
+die für das Jahr 2030 geplant ist.
+
+Bis dahin werden die Zählstellen für den Velo- und Fussverkehr jährlich ausgewertet.
+Die Ergebnisse erscheinen jeweils im Frühling auf der Website von Statistik Stadt Zürich.

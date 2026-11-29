@@ -1,0 +1,143 @@
+---
+title           : "Wohnen in Zürich"
+subtitle        : "Bevölkerung und Wohnungsbestand 2025"
+author          : "Statistik Stadt Zürich"
+date            : "1. Januar 2026"
+twocolumn       : false
+lang            : de-DE
+numbersections  : true
+output          : zueridown::zueridown
+---
+
+```{r setup, include = FALSE}
+library(knitr)
+library(kableExtra)
+library(zueridown)
+cd_knit_chunk_opts()
+```
+
+```{r cover}
+cd_footer(foot_text = "Statistik Stadt Zürich | Wohnen in Zürich")
+cd_page_title_box(
+  subtitle_below = "Beispieldaten für den Test der Vorlage",
+  title_size = "40pt"
+)
+cd_page_table_of_contents(toc_depth = 2)
+```
+
+# Das Wichtigste in Kürze
+
+```{r lead}
+cd_big_paragraph(
+  "Die Stadt Zürich wächst weiter. Ende 2025 lebten rund 448 000 Menschen in der Stadt, so viele wie noch nie."
+)
+```
+
+Die Bevölkerung der Stadt Zürich ist im vergangenen Jahr erneut gewachsen.
+Der Zuwachs fiel mit gut 1000 Personen **deutlich kleiner** aus als in den Jahren davor.
+Gleichzeitig wurden so viele neue Wohnungen fertiggestellt wie seit langem nicht mehr,
+sodass sich der Wohnungsmarkt *leicht entspannt* hat.^[Alle Zahlen in diesem Bericht sind Beispieldaten.]
+
+Dieser Bericht fasst die Entwicklung der Bevölkerung und des Wohnungsbestands zusammen.
+Kapitel 2 beschreibt die Bevölkerung nach Stadtkreis,
+Kapitel 3 den Wohnungsbestand und die Leerstände.
+
+# Bevölkerung
+
+## Entwicklung seit 2015
+
+Seit 2015 ist die Stadt um knapp 40 000 Personen gewachsen.
+Das Wachstum war in den ersten Jahren gleichmässig und hat sich seit 2022 verlangsamt.
+Grafik \ref{fig:bevoelkerung} zeigt die Entwicklung von Jahr zu Jahr.
+
+::::: {.fig data-latex=""}
+```{r bevoelkerung, results = "asis", fig.height = 2.4}
+cd_caption_subcaption(
+  "Bevölkerung der Stadt Zürich",
+  "Jahresende, in Tausend Personen",
+  "fig:bevoelkerung"
+)
+jahr <- 2015:2025
+bevoelkerung <- c(410, 415, 419, 423, 428, 434, 436, 443, 447, 448, 449)
+par(mar = c(4, 4, 1, 1), las = 1)
+plot(
+  jahr, bevoelkerung,
+  type = "b", pch = 19, col = "#293380", lwd = 2,
+  xlab = "Jahr", ylab = "Tausend Personen", bty = "l"
+)
+grid(nx = NA, ny = NULL, col = "grey85", lty = 1)
+```
+:::::
+
+## Bevölkerung nach Stadtkreis
+
+Am stärksten gewachsen sind die Kreise am Stadtrand, vor allem Kreis 11 und Kreis 12.
+In den inneren Kreisen blieb die Bevölkerung nahezu gleich.
+Tabelle \ref{tab:kreise} zeigt die fünf grössten Stadtkreise.
+
+```{r kreise, results = "asis"}
+kreise <- data.frame(
+  Kreis = c("Kreis 11", "Kreis 9", "Kreis 3", "Kreis 7", "Kreis 10"),
+  Bevoelkerung = c(78412, 58630, 51280, 39740, 40155),
+  Veraenderung = c(1.4, 0.6, 0.2, 0.3, 0.1)
+)
+kable(
+  kreise,
+  format = "latex",
+  booktabs = TRUE,
+  col.names = c("Stadtkreis", "Bevölkerung", "Veränderung in %"),
+  format.args = list(big.mark = "'", decimal.mark = ","),
+  caption = "Die fünf grössten Stadtkreise, Ende 2025",
+  label = "kreise",
+  linesep = ""
+) %>%
+  kable_styling(full_width = TRUE) %>%
+  full_width_tabular()
+```
+
+# Wohnungsbestand
+
+Im Jahr 2025 wurden in der Stadt Zürich rund 3200 neue Wohnungen fertiggestellt.
+Die meisten davon sind Mietwohnungen mit drei oder vier Zimmern.
+Der Anteil der gemeinnützigen Wohnungen am gesamten Bestand stieg auf 26 Prozent.
+
+Eine durchschnittliche neue Wohnung hat 3,4 Zimmer.
+Der Mittelwert ist $\bar{x} = \frac{1}{n}\sum x_i$,
+wobei $x_i$ die Zahl der Zimmer der Wohnung $i$ und $n$ die Zahl der neuen Wohnungen ist.
+Tabelle \ref{tab:zimmer} zeigt die neuen Wohnungen nach Zahl der Zimmer.
+
+```{r zimmer, results = "asis"}
+zimmer <- data.frame(
+  Zimmer = c("1 bis 2", "3", "4", "5 und mehr"),
+  Wohnungen = c(610, 1180, 1050, 360)
+)
+kable(
+  zimmer,
+  format = "latex",
+  booktabs = TRUE,
+  col.names = c("Zimmer", "Neue Wohnungen"),
+  format.args = list(big.mark = "'"),
+  caption = "Neue Wohnungen nach Zahl der Zimmer, 2025",
+  label = "zimmer",
+  linesep = ""
+) %>%
+  kable_styling(full_width = TRUE, latex_options = "HOLD_position") %>%
+  full_width_tabular()
+```
+
+Die Angaben stammen aus dem Gebäude- und Wohnungsregister,
+im offenen Datensatz `bau_whg_neu_2025` auch zum Herunterladen.
+
+Die Leerwohnungsziffer lag am Stichtag bei 0,1 Prozent.
+Damit bleibt der Wohnungsmarkt in Zürich sehr angespannt,
+auch wenn sich die Lage gegenüber dem Vorjahr leicht verbessert hat.
+
+\newpage
+
+```{r last-page}
+cd_last_page(
+  department = "Statistik Stadt Zürich",
+  address = "Napfgasse 6, 8001 Zürich",
+  tel = "+41 44 412 08 00"
+)
+```

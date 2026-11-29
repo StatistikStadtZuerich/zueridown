@@ -1,177 +1,48 @@
 # Pixel-exact visual snapshots of the rendered PDF.
 # See R/import-standalone-indiedown.R for the mechanism
 # and for how to refresh the reference images.
-# Fixtures use a fixed date and static, ASCII content,
-# and avoid zueritheme / network assets, so the output is deterministic.
+# Each document is a plain R Markdown file in fixtures/,
+# with a fixed date, static data, and no zueritheme or network assets,
+# so the output is deterministic.
+# The fixtures are UTF-8 with umlauts in their R chunks, whose output
+# knitr would mangle in a locale without UTF-8 ("Z<U+00FC>rich"),
+# so each test renders with the character type of the C.UTF-8 locale.
+# `expect_pdf_snapshot()` takes the lines of the document, not a file,
+# and `readLines()` without an encoding passes their bytes through as is.
 
-test_that("the title-box cover report looks right", {
+test_that("a one-column report with a title box looks right", {
+  # Cover with a title box, table of contents, lead paragraph,
+  # numbered sections, a figure with a subcaption, a fixed and a floating
+  # table, inline math and code, a footnote, the footer, and the last page
+  withr::local_locale(c(LC_CTYPE = "C.UTF-8"))
   expect_pdf_snapshot(
     "report",
-    c(
-      "---",
-      "title           : \"Report Title\"",
-      "subtitle        : \"Subtitle\"",
-      "author          : \"cynkra GmbH\"",
-      "date            : \"January 1, 2026\"",
-      "twocolumn       : false",
-      "lang            : en-US",
-      "numbersections  : true",
-      "output          : zueridown::zueridown",
-      "---",
-      "",
-      "```{r, include = FALSE}",
-      "library(knitr)",
-      "library(zueridown)",
-      "cd_knit_chunk_opts()",
-      "```",
-      "",
-      "```{r, results = 'asis'}",
-      "cd_footer(foot_text = \"Statistik Stadt Zurich | Report\")",
-      "cd_page_title_box(date = \"January 1, 2026\", title_size = \"40pt\")",
-      "```",
-      "",
-      "# Section",
-      "",
-      "Regular, **bold**, *italic* and `monospace` text.",
-      "",
-      "## A table",
-      "",
-      "```{r, echo = FALSE}",
-      "knitr::kable(head(mtcars[, 1:3], 4), format = \"latex\", booktabs = TRUE)",
-      "```"
-    )
+    readLines(test_path("fixtures", "report.Rmd"))
   )
 })
 
-test_that("a two-column body looks right", {
+test_that("a two-column report looks right", {
+  # Text that flows from column to column and on to a second page,
+  # a figure with a subcaption, a figure with a knitr caption,
+  # and a table with a caption
+  withr::local_locale(c(LC_CTYPE = "C.UTF-8"))
   expect_pdf_snapshot(
     "twocolumn",
-    c(
-      "---",
-      "title           : \"Two Column\"",
-      "author          : \"cynkra GmbH\"",
-      "date            : \"January 1, 2026\"",
-      "twocolumn       : true",
-      "lang            : en-US",
-      "output          : zueridown::zueridown",
-      "---",
-      "",
-      "```{r, include = FALSE}",
-      "library(knitr)",
-      "library(zueridown)",
-      "cd_knit_chunk_opts()",
-      "```",
-      "",
-      "```{r, results = 'asis'}",
-      "cd_footer(foot_text = \"Statistik Stadt Zurich | Report\")",
-      "```",
-      "",
-      "# Section",
-      "",
-      "Regular, **bold**, *italic* and `monospace` text, plus inline math",
-      "$a^2 + b^2 = c^2$.",
-      "",
-      "## A table",
-      "",
-      "```{r, echo = FALSE}",
-      "knitr::kable(head(mtcars[, 1:3], 4), format = \"latex\", booktabs = TRUE)",
-      "```"
-    )
+    readLines(test_path("fixtures", "twocolumn.Rmd"))
   )
 })
 
-test_that("a figure looks right", {
-  expect_pdf_snapshot(
-    "figure",
-    c(
-      "---",
-      "title           : \"Figure\"",
-      "author          : \"cynkra GmbH\"",
-      "date            : \"January 1, 2026\"",
-      "twocolumn       : false",
-      "lang            : en-US",
-      "output          : zueridown::zueridown",
-      "---",
-      "",
-      "```{r, include = FALSE}",
-      "library(knitr)",
-      "library(zueridown)",
-      "cd_knit_chunk_opts()",
-      "```",
-      "",
-      "```{r, results = 'asis'}",
-      "cd_footer(foot_text = \"Statistik Stadt Zurich | Report\")",
-      "```",
-      "",
-      "# A base plot",
-      "",
-      "```{r, echo = FALSE, fig.cap = 'A scatter plot.'}",
-      "plot(1:10, (1:10)^2)",
-      "```"
-    )
+test_that("the title page with a photo looks right", {
+  # The document is rendered in a temporary directory,
+  # so it finds the small cover photo next to it through this option.
+  # The photo makes a large snapshot, so the page is rasterized at 50 dpi.
+  withr::local_options(
+    zueridown.test_fixtures = normalizePath(test_path("fixtures"))
   )
-})
-
-test_that("a two-column body with a figure looks right", {
-  para <- paste(
-    "Two-column reports set the text in two columns,",
-    "and a figure fills the width of the column it appears in.",
-    "The caption sits above the plot, between two rules,",
-    "with the figure number on the right."
-  )
+  withr::local_locale(c(LC_CTYPE = "C.UTF-8"))
   expect_pdf_snapshot(
-    "twocolumn-figure",
-    c(
-      "---",
-      "title           : \"Two Column Figure\"",
-      "author          : \"cynkra GmbH\"",
-      "date            : \"January 1, 2026\"",
-      "twocolumn       : true",
-      "lang            : en-US",
-      "output          : zueridown::zueridown",
-      "---",
-      "",
-      "```{r, include = FALSE}",
-      "library(knitr)",
-      "library(zueridown)",
-      "cd_knit_chunk_opts()",
-      "```",
-      "",
-      "```{r, results = 'asis'}",
-      "cd_footer(foot_text = \"Statistik Stadt Zurich | Report\")",
-      "```",
-      "",
-      "# A base plot in a column",
-      "",
-      para,
-      "",
-      para,
-      "",
-      "::::: {.fig data-latex=\"\"}",
-      "```{r, results = 'asis'}",
-      "cd_caption_subcaption(\"A scatter plot\", \"Squares of 1 to 10\", \"fig:scatter\")",
-      "plot(1:10, (1:10)^2)",
-      "```",
-      ":::::",
-      "",
-      "Figure \\ref{fig:scatter} shows the squares.",
-      para,
-      "",
-      "# A plot with a knitr caption",
-      "",
-      para,
-      "",
-      "```{r, fig.cap = 'A line plot.'}",
-      "plot(1:10, 10:1, type = \"l\")",
-      "```",
-      "",
-      para,
-      "",
-      "```{r}",
-      "kable(data.frame(x = 1:3, y = c(1, 4, 9)), caption = \"A small table.\")",
-      "```",
-      "",
-      para
-    )
+    "title-photo",
+    readLines(test_path("fixtures", "title-photo.Rmd")),
+    dpi = 50
   )
 })

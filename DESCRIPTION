@@ -29,6 +29,7 @@ Suggests:
     zuericolors,
     ggplot2,
     gridExtra,
+    kableExtra,
     pdftools,
     png,
     showtext,

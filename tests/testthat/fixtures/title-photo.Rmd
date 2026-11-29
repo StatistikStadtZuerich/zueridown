@@ -1,0 +1,23 @@
+---
+title           : "Unterwegs in Zürich"
+subtitle        : "Mobilität 2025"
+author          : "Statistik Stadt Zürich"
+date            : "1. Januar 2026"
+lang            : de-DE
+output          : zueridown::zueridown
+---
+
+```{r setup, include = FALSE}
+library(knitr)
+library(zueridown)
+cd_knit_chunk_opts()
+```
+
+```{r cover}
+# A small copy of the package's example photo, next to this file
+fixtures <- getOption("zueridown.test_fixtures", ".")
+cd_page_title_photo(
+  subtitle_below = "Beispieldaten für den Test der Vorlage",
+  title_image_path = file.path(fixtures, "sechselaeuteplatz-small.jpg")
+)
+```
