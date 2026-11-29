@@ -27,6 +27,18 @@ It is found if it is installed for the current user or for all users.
 Users who cannot install fonts can copy the font files,
 named like \code{HelveticaNeueLTPro-Md.otf} or \code{.ttf}, to a folder
 and set the option \code{zueridown.font_path} to that folder, e.g. in \code{.Rprofile}.
+The font files are loaded by path, with their folder in the fontspec option
+\verb{Path=}, which cannot escape some characters: a folder with
+\verb{,} \code{=} \verb{\%} \verb{#} \verb{\{} \verb{\}} \code{[} \verb{]} \verb{"} or \code{:} in its path,
+except for the \code{:} of a Windows drive letter,
+such as \verb{OneDrive - Acme, Inc} (with \verb{,}), is not supported,
+and the render stops with an error that names the folder
+if a font is loaded from it.
+This applies to the folder of the option, to the folder of the fonts
+installed for the current user on Windows,
+and to the folder where the package is installed, which holds TeX Gyre Heros.
+The path of the package folder must also not contain \verb{ #} or \verb{: },
+which stops every render.
 If the font is not found, the main font is TeX Gyre Heros,
 a Helvetica clone that ships with the package
 and is loaded by file name from its installation directory,
@@ -42,11 +54,22 @@ The font can be the name of an installed font,
 which is looked up like Helvetica Neue LT Pro,
 or the file name of a font, with its folder as \verb{Path=} in \code{mainfontoptions},
 relative to the folder of the document.
+Give a font file by its name only, and put it in the folder of the document
+or in the TeX installation:
+it is not looked up in the folder of the option \code{zueridown.font_path}.
 The \code{mainfontoptions} set in the document are the options of this font.
 If the font is not found, Helvetica Neue LT Pro or TeX Gyre Heros
 is used instead, without these options, and a message explains why.
 The font is used as named, unchecked, if the \code{mainfontoptions} set \verb{Path=},
-if it or a face that they name is a font file, which LaTeX looks up itself,
-or if it is not found as font files and \code{fc-list} is not available;
-a font file named with its folder is not found.
+if it is a font file, which LaTeX looks up itself,
+or if it is not found as font files and \code{fc-list} is not available.
+The same holds with \verb{Extension=} in \code{mainfontoptions}.
+If a face that the \code{mainfontoptions} name is a font file,
+the font is used as named if its other faces are found by name,
+or if the lookup cannot tell, e.g. without \code{fc-list}.
+With a font file, or with \verb{Extension=}, fontspec loads
+the faces that \code{mainfontoptions} name, such as \verb{BoldFont=*-Bold},
+as font files with the same extension.
+A main font named with a folder is not found, unless \verb{Path=} is set:
+give its folder as \verb{Path=} instead.
 }

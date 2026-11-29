@@ -4,7 +4,8 @@
 # Runs R CMD check, including the pixel-exact visual snapshot tests.
 # These are only stable on the toolchain the references were rendered with,
 # which is recorded in tests/testthat/_snaps/visual/*-environment.txt:
-# poppler 24.02 (the one of ubuntu-24.04), pandoc 3.10.2, R 4.5.3 and TeX Live 2026.
+# poppler 24.02 and fontconfig/FreeType (those of ubuntu-24.04), pandoc 3.10.2, R 4.5.3, TeX Live 2026,
+# and the R packages showtext and sysfonts, which draw the text of plots.
 # When the snapshots are regenerated on another toolchain, bump the versions here with them.
 on:
   push:

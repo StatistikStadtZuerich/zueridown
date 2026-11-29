@@ -1,7 +1,8 @@
-# Pixel-exact visual snapshots of the rendered PDF. See helper-visual.R for
-# the mechanism and how to refresh the reference images. Fixtures use a fixed
-# date and static, ASCII content, and avoid zueritheme / network assets, so
-# the output is deterministic.
+# Pixel-exact visual snapshots of the rendered PDF.
+# See R/import-standalone-indiedown.R for the mechanism
+# and for how to refresh the reference images.
+# Fixtures use a fixed date and static, ASCII content,
+# and avoid zueritheme / network assets, so the output is deterministic.
 
 test_that("the title-box cover report looks right", {
   expect_pdf_snapshot(

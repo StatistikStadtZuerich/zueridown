@@ -1,29 +1,3 @@
-# The licensed font is not available on CI, so the system font lookup is mocked,
-# and copies of the bundled TeX Gyre Heros stand in for its font files.
-
-# Copies `files` from the bundled fonts to `dir`, renamed to `names`
-copy_fonts <- function(dir, files, names = files) {
-  dir.create(dir, recursive = TRUE, showWarnings = FALSE)
-  stopifnot(file.copy(
-    file.path(indiedown_path("fonts"), files),
-    file.path(dir, names)
-  ))
-  normalizePath(dir, "/")
-}
-
-# TeX Gyre Heros in the place of the files of Helvetica Neue LT Pro,
-# with the italics as Medium and Heavy, to tell them from the fallback font
-licensed_files <- c("texgyreheros-italic.otf", "texgyreheros-bolditalic.otf")
-licensed_names <- c("HelveticaNeueLTPro-Md.otf", "HelveticaNeueLTPro-Hv.otf")
-
-# The defaults of a format with a fallback font only
-fallback <- list(mainfont = "fallback.otf")
-
-licensed_options <- paste0(
-  "mainfontoptions:Path=%s/,BoldFont=HelveticaNeueLTPro-Hv.otf,",
-  "ItalicFont=HelveticaNeueLTPro-Md.otf,BoldItalicFont=HelveticaNeueLTPro-Md.otf"
-)
-
 test_that("the licensed font is used by name if fc-list lists it", {
   local_mocked_bindings(
     font_dirs = function(...) NULL,
@@ -137,7 +111,47 @@ test_that("the option zueridown.font_path names a folder with the font files", {
   expect_true("mainfont:texgyreheros-regular.otf" %in% args)
 })
 
-test_that("a named font file is not found if named with its folder", {
+test_that("the message names the missing faces of the preferred font", {
+  local_mocked_bindings(
+    font_dirs = function(...) NULL,
+    installed_font_names = function() character(),
+    font_messages = new.env()
+  )
+  # Heavy is missing
+  dir <- copy_fonts(
+    withr::local_tempdir(),
+    licensed_files[[1]],
+    licensed_names[[1]]
+  )
+  withr::local_options(zueridown.font_path = dir)
+
+  expect_message(
+    args <- apply_default_yaml(list()),
+    paste0(
+      'using "texgyreheros-regular.otf" instead.\n',
+      'Missing: "HelveticaNeueLTPro-Hv", as "HelveticaNeueLTPro-Hv.otf" or "HelveticaNeueLTPro-Hv.ttf".\n',
+      "To use it, check"
+    ),
+    fixed = TRUE
+  )
+  expect_true("mainfont:texgyreheros-regular.otf" %in% args)
+
+  # Heavy listed by fc-list, Medium only as a file: the faces are split
+  local_mocked_bindings(
+    installed_font_names = function() "HelveticaNeueLTPro-Hv",
+    font_messages = new.env()
+  )
+  messages <- capture_messages(apply_default_yaml(list()))
+  expect_no_match(messages, "Missing:", fixed = TRUE)
+  expect_match(
+    messages,
+    # on Windows followed by " for all users"
+    "All its faces must be font files in one folder, or all be installed",
+    fixed = TRUE
+  )
+})
+
+test_that("a named main font file is not found if named with its folder", {
   local_mocked_bindings(
     font_dirs = function(...) NULL,
     installed_font_names = function() character(),
@@ -162,13 +176,9 @@ test_that("a named font file is not found if named with its folder", {
     ),
     fixed = TRUE
   )
-  # also for another face
+  # but not for another face, which fontspec loads relative to the LaTeX run
   named <- list(mainfont = "some.otf", mainfontoptions = "BoldFont=C:/b.otf")
-  expect_message(
-    expect_identical(resolve_fonts(named, fallback), fallback),
-    'Font "some.otf"',
-    fixed = TRUE
-  )
+  expect_silent(expect_identical(resolve_fonts(named, fallback), named))
 
   # the folder as `Path=`
   named <- list(mainfont = "Some-Regular.otf", mainfontoptions = "Path=fonts/")
@@ -495,4 +505,103 @@ test_that("get_indiedown_option() reads the option of the package", {
   withr::local_options(zueridown.font_path = "fonts", indiedown.font_path = "x")
   expect_identical(get_indiedown_option("font_path"), "fonts")
   expect_identical(get_indiedown_option("font_path", "default"), "fonts")
+})
+
+test_that("a package path that breaks the YAML fails with an error", {
+  # a copy of the package's files in a folder with ` #`,
+  # because `default.yaml` loads the fallback font from `<<indiedown_path>>`;
+  # the `~` checks that the message shows the path unescaped for LaTeX
+  bad <- file.path(withr::local_tempdir(), "lib~ #1")
+  dir.create(bad, recursive = TRUE)
+  stopifnot(file.copy(
+    list.files(indiedown_path(), full.names = TRUE),
+    bad,
+    recursive = TRUE
+  ))
+  bad <- normalizePath(bad, "/")
+  local_mocked_bindings(indiedown_path = function(...) file.path(bad, ...))
+
+  expect_error(
+    apply_default_yaml(list()),
+    paste0('The package path "', bad, '" contains " #", which breaks'),
+    fixed = TRUE
+  )
+})
+
+test_that("a font folder that breaks LaTeX fails with an error", {
+  local_mocked_bindings(
+    font_dirs = function(...) NULL,
+    installed_font_names = function() character()
+  )
+  dir <- copy_fonts(
+    file.path(withr::local_tempdir(), "Acme, Inc {fonts}"),
+    licensed_files,
+    licensed_names
+  )
+  withr::local_options(zueridown.font_path = dir)
+
+  expect_error(
+    apply_default_yaml(list()),
+    paste0(
+      'The font folder "',
+      dir,
+      '" contains `,` `{` and `}`, ',
+      "which LaTeX does not accept in the path of a font.\n",
+      "Copy the font files to another folder, set the option `zueridown.font_path` to it,\n",
+      "and choose a folder without `,` `=` `%` `#` `{` `}` `[` `]` `\"` or `:`."
+    ),
+    fixed = TRUE
+  )
+})
+
+test_that("a package path that breaks LaTeX fails for the fallback font", {
+  # a copy of the package's files in a folder with `[`, `]` and `%`
+  bad <- file.path(withr::local_tempdir(), "R[1]", "50%")
+  dir.create(bad, recursive = TRUE)
+  stopifnot(file.copy(
+    list.files(indiedown_path(), full.names = TRUE),
+    bad,
+    recursive = TRUE
+  ))
+  bad <- normalizePath(bad, "/")
+  local_mocked_bindings(
+    font_dirs = function(...) NULL,
+    installed_font_names = function() character(),
+    font_messages = new.env(),
+    indiedown_path = function(...) file.path(bad, ...)
+  )
+  expect_error(
+    suppressMessages(apply_default_yaml(list())),
+    paste0(
+      'The package folder "',
+      bad,
+      '" contains `%` `[` and `]`, ',
+      "which LaTeX does not accept in the path of a font.\n",
+      "Install the package in a folder without"
+    ),
+    fixed = TRUE
+  )
+
+  # no error if the fallback font is not used
+  dir <- copy_fonts(withr::local_tempdir(), licensed_files, licensed_names)
+  withr::local_options(zueridown.font_path = dir)
+  expect_silent(args <- apply_default_yaml(list()))
+  expect_true(sprintf(licensed_options, dir) %in% args)
+})
+
+test_that("a font folder that breaks LaTeX but lacks the font is no error", {
+  local_mocked_bindings(
+    font_dirs = function(...) NULL,
+    installed_font_names = function() character(),
+    font_messages = new.env()
+  )
+  dir <- file.path(withr::local_tempdir(), "Acme, Inc")
+  dir.create(dir)
+  withr::local_options(zueridown.font_path = dir)
+
+  expect_message(
+    args <- apply_default_yaml(list()),
+    "was not found"
+  )
+  expect_true("mainfont:texgyreheros-regular.otf" %in% args)
 })
