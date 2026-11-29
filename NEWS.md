@@ -1,5 +1,10 @@
 # zueridown (development version)
 
+* `cd_format_date()` writes German dates by default, as documented, such as `1. Januar 2024`, and no longer needs a German locale.
+  Language codes with an underscore, such as `"de_CH"`, count as German.
+
+* `cd_knit_chunk_opts()` passes its arguments `fig.pos`, `cache`, `message`, `echo` and `tidy` on to knitr, instead of ignoring them.
+
 * Inline R code in `header-includes` is evaluated again, instead of reaching LaTeX verbatim.
 
 * A font folder whose path LaTeX cannot handle, such as `OneDrive - Acme, Inc` with its `,`, now stops the render with an error that names the folder.

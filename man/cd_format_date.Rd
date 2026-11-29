@@ -11,7 +11,8 @@ cd_format_date(date, lang = default(rmarkdown::metadata$lang, "de_CH"))
 
 \item{lang}{Language code. Defaults to the document's \code{lang} metadata field,
 falling back to \code{"de_CH"}. German is used for \code{"german"}, \code{"de-DE"} and
-\code{"de-CH"}; any other value yields the English format.}
+\code{"de-CH"}, also spelled with an underscore as in \code{"de_CH"};
+any other value yields the English format.}
 }
 \value{
 A formatted date string.

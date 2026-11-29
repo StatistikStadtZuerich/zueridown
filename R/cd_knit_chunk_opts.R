@@ -42,11 +42,11 @@ cd_knit_chunk_opts <- function(
   knitr::opts_chunk$set(
     fig.width = fig.width,
     fig.height = fig.height,
-    fig.pos = "h",
-    cache = FALSE,
-    message = FALSE,
-    echo = FALSE,
-    tidy = FALSE
+    fig.pos = fig.pos,
+    cache = cache,
+    message = message,
+    echo = echo,
+    tidy = tidy
   )
 
   options(knitr.table.format = "latex")
