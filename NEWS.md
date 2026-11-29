@@ -1,5 +1,7 @@
 # zueridown (development version)
 
+* zueridown requires R >= 4.0.
+
 * In two-column reports, the rules around a figure caption span the column instead of the page width.
 
 * New RStudio template "zueridown two-column document with graphics", a two-column report with figures and captions.
