@@ -1,0 +1,73 @@
+---
+title           : "Zweispaltige Berichte mit Grafiken"
+author          : "cynkra GmbH"
+
+twocolumn       : true      # setzt den ganzen Bericht in zwei Spalten
+lang            : de-DE     # de-DE (default) en-US
+numbersections  : true
+
+output          :
+  zueridown::zueridown:
+    keep_tex: true
+
+---
+
+```{r, include = FALSE}
+library(knitr)
+library(zueridown)
+# Mit `twocolumn: true` wählt cd_knit_chunk_opts() Grafiken,
+# die in eine Spalte passen (4 x 3.5 Zoll statt 7.25 x 3.5 Zoll).
+cd_knit_chunk_opts()
+```
+
+```{r}
+cd_footer(foot_text = "Statistik Stadt Zürich | Bericht")
+```
+
+# Zweispaltige Berichte mit Grafiken
+
+Mit `twocolumn: true` im YAML-Kopf setzt zueridown den Text in zwei Spalten.
+Dafür sind keine `multicols`-Blöcke nötig.
+Eine Grafik füllt die Breite der Spalte, in der sie steht.
+
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
+At vero eos et accusam et justo duo dolores et ea rebum.
+
+## Grafik mit Titel und Untertitel
+
+Titel und Untertitel einer Grafik setzt `cd_caption_subcaption()` über die Grafik.
+Der Block `::::: {.fig data-latex=""}` hält Titel und Grafik zusammen an ihrer Stelle im Text.
+Das dritte Argument ist das Label für den Verweis im Text.
+
+::::: {.fig data-latex=""}
+```{r bevoelkerung, results = 'asis'}
+cd_caption_subcaption(
+  "Bevölkerung nach Jahr",
+  "In Tausend, Beispieldaten",
+  "fig:bevoelkerung"
+)
+jahr <- 2015:2024
+bevoelkerung <- c(410, 415, 419, 423, 428, 434, 436, 443, 447, 448)
+plot(jahr, bevoelkerung, type = "b", xlab = "Jahr", ylab = "Tausend")
+```
+:::::
+
+Grafik \ref{fig:bevoelkerung} zeigt die Beispieldaten.
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
+
+## Grafik mit knitr-Beschriftung
+
+Die Chunk-Option `fig.cap` setzt eine einzeilige Beschriftung unter die Grafik.
+
+```{r anteile, fig.cap = "Anteile nach Kreis, Beispieldaten"}
+anteile <- c(12, 18, 25, 20, 25)
+barplot(anteile, names.arg = paste("Kreis", 1:5), ylab = "Prozent")
+```
+
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
+At vero eos et accusam et justo duo dolores et ea rebum.
+Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+
+```{r}
+cd_page_table_of_figures()
+```

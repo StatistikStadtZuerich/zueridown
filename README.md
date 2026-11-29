@@ -85,6 +85,7 @@ Click `From Template` and select one of the templates:
 -   `zueridown document with bibliography and glossary`.
 -   `zueridown document with bibliography and without glossary`
 -   `zueridown document without glossary and bibliography`
+-   `zueridown two-column document with graphics`
 
 ![Screenshot showing dialoge to select form template and then choose a zueridown template](man/figures/zueridown_tplt.png)
 

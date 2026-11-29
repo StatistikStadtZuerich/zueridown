@@ -1,5 +1,9 @@
 # zueridown (development version)
 
+* In two-column reports, the rules around a figure caption span the column instead of the page width.
+
+* New RStudio template "zueridown two-column document with graphics", a two-column report with figures and captions.
+
 * `cd_format_date()` writes German dates by default, as documented, such as `1. Januar 2024`, and no longer needs a German locale.
   Language codes with an underscore, such as `"de_CH"`, count as German.
 
