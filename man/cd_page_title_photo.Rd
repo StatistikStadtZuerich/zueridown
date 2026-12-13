@@ -2,7 +2,7 @@
 % Please edit documentation in R/cd_page_title_photo.R
 \name{cd_page_title_photo}
 \alias{cd_page_title_photo}
-\title{Title page LaTeX code}
+\title{Title page with a photo}
 \usage{
 cd_page_title_photo(
   title = default(rmarkdown::metadata$title, "Title"),

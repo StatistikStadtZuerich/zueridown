@@ -1,5 +1,9 @@
 # zueridown (development version)
 
+* The reference index of the pkgdown site groups the functions by purpose,
+  and the titles of the `cd_page_*()` help pages say what each page produces.
+  New help page `?zueridown-package`.
+
 * Function names in the help pages, the README and the templates end with `()`.
 
 * New `dr_zueridown()` checks step by step what zueridown needs to create a PDF:

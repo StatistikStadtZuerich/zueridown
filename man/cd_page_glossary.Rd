@@ -2,7 +2,7 @@
 % Please edit documentation in R/cd_page_glossary.R
 \name{cd_page_glossary}
 \alias{cd_page_glossary}
-\title{Title page LaTeX code}
+\title{Glossary page}
 \usage{
 cd_page_glossary()
 }

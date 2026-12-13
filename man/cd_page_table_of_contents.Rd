@@ -2,7 +2,7 @@
 % Please edit documentation in R/cd_page_table_of_contents.R
 \name{cd_page_table_of_contents}
 \alias{cd_page_table_of_contents}
-\title{Title page LaTeX code}
+\title{Table of contents page}
 \usage{
 cd_page_table_of_contents(
   color_palette = cd_color_palette("palette1"),

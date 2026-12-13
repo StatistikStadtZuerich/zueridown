@@ -2,7 +2,7 @@
 % Please edit documentation in R/cd_knit_chunk_opts.R
 \name{cd_knit_chunk_opts}
 \alias{cd_knit_chunk_opts}
-\title{Rmarkdown arguments}
+\title{Set knitr chunk options for zueridown documents}
 \usage{
 cd_knit_chunk_opts(
   metadata = rmarkdown::metadata,

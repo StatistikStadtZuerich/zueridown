@@ -2,7 +2,7 @@
 % Please edit documentation in R/cd_page_impressum.R
 \name{cd_page_impressum}
 \alias{cd_page_impressum}
-\title{Title page LaTeX code}
+\title{Impressum page}
 \usage{
 cd_page_impressum(
   subtitle = default(rmarkdown::metadata$subtitle),

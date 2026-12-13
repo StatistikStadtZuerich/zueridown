@@ -2,3 +2,44 @@ url: https://statistikstadtzuerich.github.io/zueridown/
 template:
   bootstrap: 5
 
+
+reference:
+- title: Output format
+  desc: The R Markdown PDF output format.
+  contents:
+  - "`zueridown-package`"
+  - zueridown
+- title: Installation check
+  desc: Checks pandoc, LaTeX, and fonts, and renders a test document.
+  contents: dr_zueridown
+- title: Title and front matter pages
+  desc: LaTeX pages placed before the main content.
+  contents:
+  - cd_page_title_box
+  - cd_page_title_photo
+  - cd_page_impressum
+  - cd_page_table_of_contents
+- title: Back matter pages
+  desc: LaTeX pages placed after the main content.
+  contents:
+  - cd_page_glossary
+  - cd_page_table_of_figures
+  - cd_page_list_of_tables
+  - cd_last_page
+- title: Content helpers
+  desc: Helpers for captions, paragraphs, tables, footers, colors, and dates.
+  contents:
+  - cd_caption_subcaption
+  - cd_big_paragraph
+  - cd_footer
+  - full_width_tabular
+  - cd_color_palette
+  - cd_format_date
+- title: Chunk setup
+  desc: Default knitr chunk options.
+  contents: cd_knit_chunk_opts
+- title: Template engine internals (indiedown)
+  desc: Functions mirrored from the indiedown template engine that power the output format.
+  contents:
+  - default
+  - starts_with("indiedown_")

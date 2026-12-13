@@ -1,4 +1,4 @@
-#' Title page LaTeX code
+#' Impressum page
 #'
 #' Generates 'asis' LaTeX code to include the information of impressum page
 #'

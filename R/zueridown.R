@@ -91,3 +91,6 @@ zueridown <- function(...) {
 #' @usage indiedown_pdf_document_with_asset(includes = NULL, ...)
 #' @export indiedown_pdf_document_with_asset
 NULL
+
+#' @keywords package
+"_PACKAGE"

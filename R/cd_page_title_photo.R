@@ -1,4 +1,4 @@
-#' Title page LaTeX code
+#' Title page with a photo
 #'
 #' Generates 'asis' LaTeX code to create a title page with a photo in the front
 #' page.

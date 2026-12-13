@@ -2,7 +2,7 @@
 % Please edit documentation in R/cd_last_page.R
 \name{cd_last_page}
 \alias{cd_last_page}
-\title{Last page LaTeX code}
+\title{Last page with a link and QR code or arrow}
 \usage{
 cd_last_page(
   text = "Mehr Zahlen und Fakten  finden Sie unter",

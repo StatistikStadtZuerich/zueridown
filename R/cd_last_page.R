@@ -1,4 +1,4 @@
-#' Last page LaTeX code
+#' Last page with a link and QR code or arrow
 #'
 #' Generates 'asis' LaTeX code to create the last page.
 #' The user can choose an arrow or a QR code to include next

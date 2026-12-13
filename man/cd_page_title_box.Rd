@@ -2,7 +2,7 @@
 % Please edit documentation in R/cd_page_title_box.R
 \name{cd_page_title_box}
 \alias{cd_page_title_box}
-\title{Title page LaTeX code}
+\title{Title page with a colored box}
 \usage{
 cd_page_title_box(
   title = default(rmarkdown::metadata$title, "Title"),
