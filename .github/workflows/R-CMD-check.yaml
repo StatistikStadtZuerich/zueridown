@@ -28,8 +28,6 @@ jobs:
       # .Rprofile sources renv/activate.R, which would bootstrap renv and restore renv.lock.
       # The dependencies come from setup-r-dependencies instead.
       RENV_CONFIG_AUTOLOADER_ENABLED: false
-      # zueritheme and zuericolors are installed from Remotes:, but check should not insist on all Suggests.
-      _R_CHECK_FORCE_SUGGESTS_: false
       # Without this, skip_on_cran() skips the visual tests.
       NOT_CRAN: true
 

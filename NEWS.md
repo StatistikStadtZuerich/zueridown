@@ -1,5 +1,9 @@
 # zueridown (development version)
 
+* kableExtra, zueritheme and zuericolors are imported instead of suggested, because the article templates attach them.
+  They are installed with zueridown, zueritheme and zuericolors from GitHub through `Remotes`.
+  The README installs zueridown from GitHub with pak or remotes.
+
 * The visual snapshot tests render hand-written German sample reports,
   with column wrapping and a page break in two columns, full-width tables, and the photo cover on its own page.
 

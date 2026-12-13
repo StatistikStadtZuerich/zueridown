@@ -2,41 +2,45 @@ Package: zueridown
 Title: Zurich-Themed RMarkdown Template
 Version: 1.0.0
 Authors@R: c(
-    person("Alessandro", "Feller", role = c("aut", "cre"), email = "alessandro.feller@zuerich.ch"),
-    person("Sara", "Hänzi", role = "ctb", email = "sara.haenzi@zuerich.ch"),
-    person("Statistik Stadt Zürich", role = "fnd", email = "statistik@zuerich.ch")
-    )
-Description: A collection of Zurich-themed RMarkdown templates for creating reports, using the zueritheme and zuericolors packages.
-URL:  https://statistikstadtzuerich.github.io/zueridown/, https://github.com/StatistikStadtZuerich/zueridown, https://cmp-sdlc.stzh.ch/OE-7035/ssz-da/libraries/zueriverse/zueridown
+    person("Alessandro", "Feller", , "alessandro.feller@zuerich.ch", role = c("aut", "cre")),
+    person("Sara", "Hänzi", , "sara.haenzi@zuerich.ch", role = "ctb"),
+    person("Statistik Stadt Zürich", , , "statistik@zuerich.ch", role = "fnd")
+  )
+Description: A collection of Zurich-themed RMarkdown templates for
+    creating reports, using the zueritheme and zuericolors packages.
 License: file LICENSE
-Copyright: See file inst/COPYRIGHTS for the bundled TeX Gyre Heros font.
-Encoding: UTF-8
-Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
-Depends: R (>= 4.0)
+URL: https://statistikstadtzuerich.github.io/zueridown/,
+    https://github.com/StatistikStadtZuerich/zueridown,
+    https://cmp-sdlc.stzh.ch/OE-7035/ssz-da/libraries/zueriverse/zueridown
+Depends: 
+    R (>= 4.0)
 Imports:
-    knitr (>= 1.12),
-    rmarkdown,
     glue,
-    yaml,
-    withr,
+    kableExtra,
+    knitr (>= 1.12),
+    rlang (>= 1.0.0),
+    rmarkdown,
     utils,
-    rlang (>= 1.0.0)
+    withr,
+    yaml,
+    zuericolors,
+    zueritheme (>= 0.0.1)
 Suggests:
     callr,
-    markdown,
-    zueritheme (>= 0.0.1),
-    zuericolors,
     ggplot2,
     gridExtra,
-    kableExtra,
+    markdown,
     pdftools,
     png,
     showtext,
     sysfonts,
     testthat (>= 3.0.0),
     tinytex
-Config/testthat/edition: 3
 Remotes:
-    github::StatistikStadtZuerich/zueritheme,
-    github::StatistikStadtZuerich/zuericolors
+    github::StatistikStadtZuerich/zuericolors,
+    github::StatistikStadtZuerich/zueritheme
+Config/testthat/edition: 3
+Copyright: See file inst/COPYRIGHTS for the bundled TeX Gyre Heros font.
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2

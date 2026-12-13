@@ -37,16 +37,18 @@ You can find more information on `tinytex` here: <https://yihui.org/tinytex/>
 
 ### Install zueridown
 
-#### Install from .tar.gz file
+#### Install from GitHub
 
-To install from a local source file, store `zueridown_main.tar.gz` at an arbitrary location on your computer.
-
-In R Studio, in the `Packages` pane, click `Install` and select the option `Install from Package Archive File`. Browse to the location of the file and install it. Alternatively, you can download the package from <https://github.com/StatistikStadtZuerich/zueridown>, by clicking `Clone or download`, extract it to any location, e.g., to your Desktop.
-
-Then, run:
+Install the package from GitHub with pak:
 
 ``` r
-remotes::install_local("<path_to_location>/zueridown-main", dependencies = FALSE)
+pak::pak("StatistikStadtZuerich/zueridown")
+```
+
+Or with remotes:
+
+``` r
+remotes::install_github("StatistikStadtZuerich/zueridown")
 ```
 
 #### Install from GitLab
@@ -95,7 +97,7 @@ After saving the file on your computer, you can use the `Knit` button to produce
 
 ## Version
 
-To check your version of `zueridwon`, run:
+To check your version of `zueridown`, run:
 
 ``` r
 packageVersion("zueridown")
@@ -105,7 +107,7 @@ packageVersion("zueridown")
 
 More zueri-specific packages are available on github: [`zueritheme`](https://github.com/StatistikStadtZuerich/zueritheme) provides a ggplot-theme that is styled according to the city's CI/CD, [`zuericolors`](https://github.com/StatistikStadtZuerich/zuericolors) provides the CI/CD colors, and [`zuericssstyle`](https://github.com/StatistikStadtZuerich/zuericssstyle) has css for styling other types of documents such as html.
 
-`zueritheme` and `zuericolors` are automatically installed with `zueridown`.
+`zueritheme`, `zuericolors` and `kableExtra` are installed with `zueridown`.
 
 ## FAQ and Troubleshooting
 
@@ -113,7 +115,7 @@ More zueri-specific packages are available on github: [`zueritheme`](https://git
 
 You can use [parameters in R Markdown reports](https://bookdown.org/yihui/rmarkdown/params-declare.html) using the `zueridown` template. However, two relevant conditions take place.
 
-First, it is not possible to include in the YAML r calls like `r params$country`. Therefore, if your document has a title or a subtitle using a parameter, you should use the `title` and/or `subtitle` parameters in the function `cd_page_title_box` or `cd_page_title_box` accordingly, for instance:
+First, it is not possible to include in the YAML r calls like `r params$country`. Therefore, if your document has a title or a subtitle using a parameter, you should use the `title` and/or `subtitle` parameters in the function `cd_page_title_box()` or `cd_page_title_photo()` accordingly, for instance:
 
 ```         
 cd_page_title_box(
