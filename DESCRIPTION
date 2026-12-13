@@ -27,6 +27,7 @@ Imports:
     zueritheme (>= 0.0.1)
 Suggests:
     callr,
+    cli (>= 3.4.0),
     ggplot2,
     gridExtra,
     markdown,
