@@ -13,7 +13,7 @@
 #' @param web Character. Default "\[web\]"
 #' @param date Character. Default "\[date\]"
 #' @param authors Character. Default "\[address\]"
-#' @param photo TRUE or FALSE. Default TRUE. When cd_page_title_photo is used,
+#' @param photo TRUE or FALSE. Default TRUE. When [cd_page_title_photo()] is used,
 #' this parameter should be TRUE.
 #' @param credit Character. Default
 #' @param space Character. Space betwwen Zeichenerklärung and impressum.

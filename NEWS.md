@@ -1,5 +1,7 @@
 # zueridown (development version)
 
+* Function names in the help pages, the README and the templates end with `()`.
+
 * New `dr_zueridown()` checks step by step what zueridown needs to create a PDF:
   pandoc, XeLaTeX, the main font and the path of the package folder.
   It then renders a short test document, also without the licensed font, and links to the PDF.

@@ -162,11 +162,11 @@ rmarkdown::render(
 
 ### How to implement full width tables?
 
-The option `full_width = T` in `kableExtra` uses the `tabu LaTeX` package, but this package has some problems with colors and other functionalities. To solve this `zueridown` has the function `full_width_tabular` . The function changes the `LaTeX` package `tabu` for `tabularx`. To use it properly follow next steps:
+The option `full_width = T` in `kableExtra` uses the `tabu LaTeX` package, but this package has some problems with colors and other functionalities. To solve this `zueridown` has the function `full_width_tabular()`. The function changes the `LaTeX` package `tabu` for `tabularx`. To use it properly follow next steps:
 
 1.  specify the chunk options: ```` ```{r, out.width = "\\textwidth", results='asis', warning=FALSE} ````.
 2.  Set in the code of the table `full_width = T`
-3.  Add the function `full_width_tabular` at the end of the code table.
+3.  Add the function `full_width_tabular()` at the end of the code table.
 
 **Example**
 

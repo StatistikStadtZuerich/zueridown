@@ -40,7 +40,7 @@ different from the subtitle in the yml header of the document.}
 
 \item{authors}{Character. Default "[address]"}
 
-\item{photo}{TRUE or FALSE. Default TRUE. When cd_page_title_photo is used,
+\item{photo}{TRUE or FALSE. Default TRUE. When \code{\link[=cd_page_title_photo]{cd_page_title_photo()}} is used,
 this parameter should be TRUE.}
 
 \item{credit}{Character. Default}
