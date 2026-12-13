@@ -13,23 +13,23 @@
 
 To create a PDF document using `zueridown` you need some `LaTeX` packages. To install those packages you can install `tinytex` using the following lines of code in R:
 
-``` r
+```r
 install.packages('tinytex')
 tinytex::install_tinytex()
-# to uninstall TinyTeX, run tinytex::uninstall_tinytex() 
+# to uninstall TinyTeX, run tinytex::uninstall_tinytex()
 ```
 
 `tinytex` automatically will install all packages needed for `zueridown`. However, if you get an error due to some missing package, you can use the following helper functions:
 
-``` r
+```r
 library(tinytex)
-tlmgr_install('psnfss')      # install the psnfss package
-tlmgr_update()   
+tlmgr_install('psnfss') # install the psnfss package
+tlmgr_update()
 ```
 
 But if you still have some trouble, it is better to use:
 
-``` r
+```r
 tinytex::reinstall_tinytex()
 ```
 
@@ -41,13 +41,13 @@ You can find more information on `tinytex` here: <https://yihui.org/tinytex/>
 
 Install the package from GitHub with pak:
 
-``` r
+```r
 pak::pak("StatistikStadtZuerich/zueridown")
 ```
 
 Or with remotes:
 
-``` r
+```r
 remotes::install_github("StatistikStadtZuerich/zueridown")
 ```
 
@@ -55,8 +55,10 @@ remotes::install_github("StatistikStadtZuerich/zueridown")
 
 The package can also be directly installed from here with the appropriate git credentials. If you are already cloning repositories from GitLab, you can simply run:
 
-``` r
-remotes::install_git("https://cmp-sdlc.stzh.ch/OE-7035/ssz-da/libraries/zueriverse/zueridown.git")
+```r
+remotes::install_git(
+  "https://cmp-sdlc.stzh.ch/OE-7035/ssz-da/libraries/zueriverse/zueridown.git"
+)
 ```
 
 Otherwise you need to create a personal access token in your settings, and use this as a password, together with your GitLab username.
@@ -99,7 +101,7 @@ After saving the file on your computer, you can use the `Knit` button to produce
 
 To check your version of `zueridown`, run:
 
-``` r
+```r
 packageVersion("zueridown")
 ```
 
@@ -117,22 +119,28 @@ You can use [parameters in R Markdown reports](https://bookdown.org/yihui/rmarkd
 
 First, it is not possible to include in the YAML r calls like `r params$country`. Therefore, if your document has a title or a subtitle using a parameter, you should use the `title` and/or `subtitle` parameters in the function `cd_page_title_box()` or `cd_page_title_photo()` accordingly, for instance:
 
-```         
+```r
 cd_page_title_box(
-  title = paste0("Stadt Zürich: Auswertung", params$country, "verkehrszählstelle", params$Name),
+  title = paste0(
+    "Stadt Zürich: Auswertung",
+    params$country,
+    "verkehrszählstelle",
+    params$Name
+  ),
   title_size = "40pt",
   color_palette = cd_color_palette("palette1"),
-  )
+)
 ```
 
 Second, you should use the `zueridown` output format to render the parameterized report. Consequently, after creating a `zueridown` template (for instance: `"report.Rmd"`) use the option `output_format` as in the following example:
 
-```         
-  rmarkdown::render(
+```r
+rmarkdown::render(
   input = "report.Rmd",
   output_format = zueridown::zueridown(),
   output_file = "Country_1_report.pdf",
-  params = list(country = "Switzerland", Name = "name_1"))
+  params = list(country = "Switzerland", Name = "name_1")
+)
 ```
 
 ### How to implement full width tables?
@@ -145,18 +153,24 @@ The option `full_width = T` in `kableExtra` uses the `tabu LaTeX` package, but t
 
 **Example**
 
-````         
+````rmarkdown
 
 ```{r tab1, out.width = "\\textwidth", results='asis', warning=FALSE}
-kableExtra::kable(head(iris),
-                  col.names = gsub("[.]", " ", names(iris)),
-                  table.env='table',
-                  caption = "\\textbf{Titel der Tabelle} \\newline Untertitel der Tabelle",
-                  booktabs = T) %>%
-            kable_styling(font_size = 9, full_width = T, latex_options = "HOLD_position") %>%
-            row_spec(0,bold=TRUE) %>%
-            row_spec(2,background="red")  %>%
-            full_width_tabular()
+kableExtra::kable(
+  head(iris),
+  col.names = gsub("[.]", " ", names(iris)),
+  table.env = 'table',
+  caption = "\\textbf{Titel der Tabelle} \\newline Untertitel der Tabelle",
+  booktabs = T
+) %>%
+  kable_styling(
+    font_size = 9,
+    full_width = T,
+    latex_options = "HOLD_position"
+  ) %>%
+  row_spec(0, bold = TRUE) %>%
+  row_spec(2, background = "red") %>%
+  full_width_tabular()
 ```
 ````
 
@@ -177,4 +191,4 @@ Afterwards your text should contain proper hyphenation, for instance:
 
 ## Getting help
 
-If you encounter a bug, please open an issue or contact [statistik\@zuerich.ch](mailto:statistik@zuerich.ch){.email}.
+If you encounter a bug, please open an issue or contact [statistik@zuerich.ch](mailto:statistik@zuerich.ch).

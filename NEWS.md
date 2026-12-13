@@ -1,5 +1,7 @@
 # zueridown (development version)
 
+* The R code in the README is formatted with air and highlighted as R.
+
 * kableExtra, zueritheme and zuericolors are imported instead of suggested, because the article templates attach them.
   They are installed with zueridown, zueritheme and zuericolors from GitHub through `Remotes`.
   The README installs zueridown from GitHub with pak or remotes.
