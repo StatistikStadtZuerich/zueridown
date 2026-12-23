@@ -2,6 +2,28 @@
 
 ## zueridown (development version)
 
+- The reference index of the pkgdown site groups the functions by
+  purpose, and the titles of the `cd_page_*()` help pages say what each
+  page produces. New help page `?zueridown-package`.
+
+- Function names in the help pages, the README and the templates end
+  with `()`.
+
+- New
+  [`dr_zueridown()`](https://statistikstadtzuerich.github.io/zueridown/reference/dr_zueridown.md)
+  checks step by step what zueridown needs to create a PDF: pandoc,
+  XeLaTeX, the main font and the path of the package folder. It then
+  renders a short test document, also without the licensed font, and
+  links to the PDF.
+
+- The R code in the README is formatted with air and highlighted as R.
+
+- kableExtra, zueritheme and zuericolors are imported instead of
+  suggested, because the article templates attach them. They are
+  installed with zueridown, zueritheme and zuericolors from GitHub
+  through `Remotes`. The README installs zueridown from GitHub with pak
+  or remotes.
+
 - The visual snapshot tests render hand-written German sample reports,
   with column wrapping and a page break in two columns, full-width
   tables, and the photo cover on its own page.

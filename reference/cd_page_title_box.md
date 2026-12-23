@@ -1,4 +1,4 @@
-# Title page LaTeX code
+# Title page with a colored box
 
 Generates 'asis' LaTeX code to create a title page with a box color in
 the front page.

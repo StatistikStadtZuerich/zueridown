@@ -1,4 +1,4 @@
-# Title page LaTeX code
+# Glossary page
 
 Generates 'asis' LaTeX code to create the glossary.
 

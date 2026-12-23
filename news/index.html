@@ -34,7 +34,12 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="zueridown-development-version">zueridown (development version)<a class="anchor" aria-label="anchor" href="#zueridown-development-version"></a></h2>
-<ul><li><p>The visual snapshot tests render hand-written German sample reports, with column wrapping and a page break in two columns, full-width tables, and the photo cover on its own page.</p></li>
+<ul><li><p>The reference index of the pkgdown site groups the functions by purpose, and the titles of the <code>cd_page_*()</code> help pages say what each page produces. New help page <code>?zueridown-package</code>.</p></li>
+<li><p>Function names in the help pages, the README and the templates end with <code>()</code>.</p></li>
+<li><p>New <code><a href="../reference/dr_zueridown.html">dr_zueridown()</a></code> checks step by step what zueridown needs to create a PDF: pandoc, XeLaTeX, the main font and the path of the package folder. It then renders a short test document, also without the licensed font, and links to the PDF.</p></li>
+<li><p>The R code in the README is formatted with air and highlighted as R.</p></li>
+<li><p>kableExtra, zueritheme and zuericolors are imported instead of suggested, because the article templates attach them. They are installed with zueridown, zueritheme and zuericolors from GitHub through <code>Remotes</code>. The README installs zueridown from GitHub with pak or remotes.</p></li>
+<li><p>The visual snapshot tests render hand-written German sample reports, with column wrapping and a page break in two columns, full-width tables, and the photo cover on its own page.</p></li>
 <li><p>zueridown requires R &gt;= 4.0.</p></li>
 <li><p>In two-column reports, the rules around a figure caption span the column instead of the page width.</p></li>
 <li><p>New RStudio template “zueridown two-column document with graphics”, a two-column report with figures and captions.</p></li>

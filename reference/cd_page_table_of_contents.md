@@ -1,4 +1,4 @@
-# Title page LaTeX code
+# Table of contents page
 
 Generates 'asis' LaTeX code to create a table of content.
 

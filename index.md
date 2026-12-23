@@ -18,7 +18,7 @@ following lines of code in R:
 
 install.packages('tinytex')
 tinytex::install_tinytex()
-# to uninstall TinyTeX, run tinytex::uninstall_tinytex() 
+# to uninstall TinyTeX, run tinytex::uninstall_tinytex()
 ```
 
 `tinytex` automatically will install all packages needed for
@@ -28,8 +28,8 @@ you can use the following helper functions:
 ``` r
 
 library(tinytex)
-tlmgr_install('psnfss')      # install the psnfss package
-tlmgr_update()   
+tlmgr_install('psnfss') # install the psnfss package
+tlmgr_update()
 ```
 
 But if you still have some trouble, it is better to use:
@@ -44,22 +44,20 @@ You can find more information on `tinytex` here:
 
 ### Install zueridown
 
-#### Install from .tar.gz file
+#### Install from GitHub
 
-To install from a local source file, store `zueridown_main.tar.gz` at an
-arbitrary location on your computer.
-
-In R Studio, in the `Packages` pane, click `Install` and select the
-option `Install from Package Archive File`. Browse to the location of
-the file and install it. Alternatively, you can download the package
-from <https://github.com/StatistikStadtZuerich/zueridown>, by clicking
-`Clone or download`, extract it to any location, e.g., to your Desktop.
-
-Then, run:
+Install the package from GitHub with pak:
 
 ``` r
 
-remotes::install_local("<path_to_location>/zueridown-main", dependencies = FALSE)
+pak::pak("StatistikStadtZuerich/zueridown")
+```
+
+Or with remotes:
+
+``` r
+
+remotes::install_github("StatistikStadtZuerich/zueridown")
 ```
 
 #### Install from GitLab
@@ -70,7 +68,9 @@ from GitLab, you can simply run:
 
 ``` r
 
-remotes::install_git("https://cmp-sdlc.stzh.ch/OE-7035/ssz-da/libraries/zueriverse/zueridown.git")
+remotes::install_git(
+  "https://cmp-sdlc.stzh.ch/OE-7035/ssz-da/libraries/zueriverse/zueridown.git"
+)
 ```
 
 Otherwise you need to create a personal access token in your settings,
@@ -85,24 +85,33 @@ It is enough to install it for the current user, for example in Settings
 \> Personalization \> Fonts on Windows. If you cannot install fonts,
 copy the font files, named like `HelveticaNeueLTPro-Md.otf` or `.ttf`,
 to a folder and set `options(zueridown.font_path = "<folder>")`, for
-example in `.Rprofile`. The path of that folder, and on Windows of the
-folder of the fonts installed for the current user, must not contain `,`
-`=` `%` `#` `{` `}` `[` `]` `"` or `:`, except for the `:` of a Windows
-drive letter. A folder such as `OneDrive - Acme, Inc` (with `,`) stops
-the render with an error when the font is loaded from it. The same
-applies to the folder where R installs `zueridown`, which holds TeX Gyre
-Heros; its path must also never contain `#` or `:`, which stops every
-render. Without the font, `zueridown` uses TeX Gyre Heros, a free
-Helvetica clone that ships with the package, and a message says how to
-install fonts. The message is shown at the start and at the end of the
-render, and again in the same R session only if its advice changes. A
-document can set another font in its `mainfont` field, and a user in the
-option `zueridown.mainfont`, see
-[`?zueridown`](https://statistikstadtzuerich.github.io/zueridown/reference/zueridown.md).
-A font file named in `mainfont` or the option `zueridown.mainfont` is
-not looked up in the `zueridown.font_path` folder: it must be in the
-folder of the document or in the TeX installation, or have its folder in
-`Path=` in `mainfontoptions`.
+example in `.Rprofile`.
+
+### Check the installation
+
+[`dr_zueridown()`](https://statistikstadtzuerich.github.io/zueridown/reference/dr_zueridown.md)
+checks the installation step by step, including the fonts, and renders a
+test document:
+
+``` r
+
+library(zueridown)
+dr_zueridown()
+```
+
+With the fonts installed, the output looks like this:
+
+``` text
+> library(zueridown)
+> dr_zueridown()
+✔ pandoc: pandoc 3.10.2.
+✔ LaTeX: XeTeX 3.141592653-2.6-0.999998 (TeX Live 2026), TinyTeX.
+✔ Fonts: HelveticaNeueLTPro-Md and HelveticaNeueLTPro-Hv installed.
+✔ Package folder: <library>/zueridown/indiedown.
+✔ Test render: PDF written.
+✔ zueridown is ready.
+ℹ Test document: /tmp/RtmpXXXXXX/dr_zueridown-XXXXXXXXXXXX/dr_zueridown.pdf
+```
 
 ## Basic Template
 
@@ -139,7 +148,7 @@ Screenshot showing the RStudio knit button to create the pdf
 
 ## Version
 
-To check your version of `zueridwon`, run:
+To check your version of `zueridown`, run:
 
 ``` r
 
@@ -156,7 +165,7 @@ provides the CI/CD colors, and
 [`zuericssstyle`](https://github.com/StatistikStadtZuerich/zuericssstyle)
 has css for styling other types of documents such as html.
 
-`zueritheme` and `zuericolors` are automatically installed with
+`zueritheme`, `zuericolors` and `kableExtra` are installed with
 `zueridown`.
 
 ## FAQ and Troubleshooting
@@ -170,53 +179,79 @@ the `zueridown` template. However, two relevant conditions take place.
 First, it is not possible to include in the YAML r calls like
 `r params$country`. Therefore, if your document has a title or a
 subtitle using a parameter, you should use the `title` and/or `subtitle`
-parameters in the function `cd_page_title_box` or `cd_page_title_box`
+parameters in the function
+[`cd_page_title_box()`](https://statistikstadtzuerich.github.io/zueridown/reference/cd_page_title_box.md)
+or
+[`cd_page_title_photo()`](https://statistikstadtzuerich.github.io/zueridown/reference/cd_page_title_photo.md)
 accordingly, for instance:
 
-    cd_page_title_box(
-      title = paste0("Stadt Zürich: Auswertung", params$country, "verkehrszählstelle", params$Name),
-      title_size = "40pt",
-      color_palette = cd_color_palette("palette1"),
-      )
+``` r
+
+cd_page_title_box(
+  title = paste0(
+    "Stadt Zürich: Auswertung",
+    params$country,
+    "verkehrszählstelle",
+    params$Name
+  ),
+  title_size = "40pt",
+  color_palette = cd_color_palette("palette1"),
+)
+```
 
 Second, you should use the `zueridown` output format to render the
 parameterized report. Consequently, after creating a `zueridown`
 template (for instance: `"report.Rmd"`) use the option `output_format`
 as in the following example:
 
-      rmarkdown::render(
-      input = "report.Rmd",
-      output_format = zueridown::zueridown(),
-      output_file = "Country_1_report.pdf",
-      params = list(country = "Switzerland", Name = "name_1"))
+``` r
+
+rmarkdown::render(
+  input = "report.Rmd",
+  output_format = zueridown::zueridown(),
+  output_file = "Country_1_report.pdf",
+  params = list(country = "Switzerland", Name = "name_1")
+)
+```
 
 ### How to implement full width tables?
 
 The option `full_width = T` in `kableExtra` uses the `tabu LaTeX`
 package, but this package has some problems with colors and other
 functionalities. To solve this `zueridown` has the function
-`full_width_tabular` . The function changes the `LaTeX` package `tabu`
-for `tabularx`. To use it properly follow next steps:
+[`full_width_tabular()`](https://statistikstadtzuerich.github.io/zueridown/reference/full_width_tabular.md).
+The function changes the `LaTeX` package `tabu` for `tabularx`. To use
+it properly follow next steps:
 
 1.  specify the chunk options:
     ```` ```{r, out.width = "\\textwidth", results='asis', warning=FALSE} ````.
 2.  Set in the code of the table `full_width = T`
-3.  Add the function `full_width_tabular` at the end of the code table.
+3.  Add the function
+    [`full_width_tabular()`](https://statistikstadtzuerich.github.io/zueridown/reference/full_width_tabular.md)
+    at the end of the code table.
 
 **Example**
 
+```` rmarkdown
 
-    ```{r tab1, out.width = "\\textwidth", results='asis', warning=FALSE}
-    kableExtra::kable(head(iris),
-                      col.names = gsub("[.]", " ", names(iris)),
-                      table.env='table',
-                      caption = "\\textbf{Titel der Tabelle} \\newline Untertitel der Tabelle",
-                      booktabs = T) %>%
-                kable_styling(font_size = 9, full_width = T, latex_options = "HOLD_position") %>%
-                row_spec(0,bold=TRUE) %>%
-                row_spec(2,background="red")  %>%
-                full_width_tabular()
-    ```
+```{r tab1, out.width = "\\textwidth", results='asis', warning=FALSE}
+kableExtra::kable(
+  head(iris),
+  col.names = gsub("[.]", " ", names(iris)),
+  table.env = 'table',
+  caption = "\\textbf{Titel der Tabelle} \\newline Untertitel der Tabelle",
+  booktabs = T
+) %>%
+  kable_styling(
+    font_size = 9,
+    full_width = T,
+    latex_options = "HOLD_position"
+  ) %>%
+  row_spec(0, bold = TRUE) %>%
+  row_spec(2, background = "red") %>%
+  full_width_tabular()
+```
+````
 
 ## Issues with Hyphenation or text beyond the margins
 

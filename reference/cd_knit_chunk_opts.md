@@ -1,4 +1,4 @@
-# Rmarkdown arguments
+# Set knitr chunk options for zueridown documents
 
 Configuration of arguments to set up chunks. You can check arguments and
 options in the documentation of the knitr package at

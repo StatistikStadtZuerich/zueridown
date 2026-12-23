@@ -60,12 +60,12 @@
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">'tinytex'</span><span class="op">)</span></span>
 <span><span class="fu">tinytex</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tinytex/man/install_tinytex.html" class="external-link">install_tinytex</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co"># to uninstall TinyTeX, run tinytex::uninstall_tinytex() </span></span></code></pre></div>
+<span><span class="co"># to uninstall TinyTeX, run tinytex::uninstall_tinytex()</span></span></code></pre></div>
 <p><code>tinytex</code> automatically will install all packages needed for <code>zueridown</code>. However, if you get an error due to some missing package, you can use the following helper functions:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/rstudio/tinytex" class="external-link">tinytex</a></span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/tinytex/man/tlmgr.html" class="external-link">tlmgr_install</a></span><span class="op">(</span><span class="st">'psnfss'</span><span class="op">)</span>      <span class="co"># install the psnfss package</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/tinytex/man/tlmgr.html" class="external-link">tlmgr_update</a></span><span class="op">(</span><span class="op">)</span>   </span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/pkg/tinytex/man/tlmgr.html" class="external-link">tlmgr_install</a></span><span class="op">(</span><span class="st">'psnfss'</span><span class="op">)</span> <span class="co"># install the psnfss package</span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/tinytex/man/tlmgr.html" class="external-link">tlmgr_update</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>But if you still have some trouble, it is better to use:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">tinytex</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tinytex/man/install_tinytex.html" class="external-link">reinstall_tinytex</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
@@ -75,27 +75,48 @@
 <h3 id="install-zueridown">Install zueridown<a class="anchor" aria-label="anchor" href="#install-zueridown"></a>
 </h3>
 <div class="section level4">
-<h4 id="install-from-targz-file">Install from .tar.gz file<a class="anchor" aria-label="anchor" href="#install-from-targz-file"></a>
+<h4 id="install-from-github">Install from GitHub<a class="anchor" aria-label="anchor" href="#install-from-github"></a>
 </h4>
-<p>To install from a local source file, store <code>zueridown_main.tar.gz</code> at an arbitrary location on your computer.</p>
-<p>In R Studio, in the <code>Packages</code> pane, click <code>Install</code> and select the option <code>Install from Package Archive File</code>. Browse to the location of the file and install it. Alternatively, you can download the package from <a href="https://github.com/StatistikStadtZuerich/zueridown" class="external-link uri">https://github.com/StatistikStadtZuerich/zueridown</a>, by clicking <code>Clone or download</code>, extract it to any location, e.g., to your Desktop.</p>
-<p>Then, run:</p>
+<p>Install the package from GitHub with pak:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_local</span><span class="op">(</span><span class="st">"&lt;path_to_location&gt;/zueridown-main"</span>, dependencies <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"StatistikStadtZuerich/zueridown"</span><span class="op">)</span></span></code></pre></div>
+<p>Or with remotes:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"StatistikStadtZuerich/zueridown"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="install-from-gitlab">Install from GitLab<a class="anchor" aria-label="anchor" href="#install-from-gitlab"></a>
 </h4>
 <p>The package can also be directly installed from here with the appropriate git credentials. If you are already cloning repositories from GitLab, you can simply run:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_git</span><span class="op">(</span><span class="st">"https://cmp-sdlc.stzh.ch/OE-7035/ssz-da/libraries/zueriverse/zueridown.git"</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_git</span><span class="op">(</span></span>
+<span>  <span class="st">"https://cmp-sdlc.stzh.ch/OE-7035/ssz-da/libraries/zueriverse/zueridown.git"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 <p>Otherwise you need to create a personal access token in your settings, and use this as a password, together with your GitLab username.</p>
 </div>
 </div>
 <div class="section level3">
 <h3 id="fonts">Fonts<a class="anchor" aria-label="anchor" href="#fonts"></a>
 </h3>
-<p><code>zueridown</code> uses Helvetica Neue LT Pro, the font of the corporate design, if it is installed on your computer: 65 Medium as regular and 85 Heavy as bold. The font is licensed and does not ship with the package. It is enough to install it for the current user, for example in Settings &gt; Personalization &gt; Fonts on Windows. If you cannot install fonts, copy the font files, named like <code>HelveticaNeueLTPro-Md.otf</code> or <code>.ttf</code>, to a folder and set <code>options(zueridown.font_path = "&lt;folder&gt;")</code>, for example in <code>.Rprofile</code>. The path of that folder, and on Windows of the folder of the fonts installed for the current user, must not contain <code>,</code> <code>=</code> <code>%</code> <code>#</code> <code>{</code> <code>}</code> <code>[</code> <code>]</code> <code>"</code> or <code>:</code>, except for the <code>:</code> of a Windows drive letter. A folder such as <code>OneDrive - Acme, Inc</code> (with <code>,</code>) stops the render with an error when the font is loaded from it. The same applies to the folder where R installs <code>zueridown</code>, which holds TeX Gyre Heros; its path must also never contain <code>#</code> or <code>:</code>, which stops every render. Without the font, <code>zueridown</code> uses TeX Gyre Heros, a free Helvetica clone that ships with the package, and a message says how to install fonts. The message is shown at the start and at the end of the render, and again in the same R session only if its advice changes. A document can set another font in its <code>mainfont</code> field, and a user in the option <code>zueridown.mainfont</code>, see <code><a href="reference/zueridown.html">?zueridown</a></code>. A font file named in <code>mainfont</code> or the option <code>zueridown.mainfont</code> is not looked up in the <code>zueridown.font_path</code> folder: it must be in the folder of the document or in the TeX installation, or have its folder in <code>Path=</code> in <code>mainfontoptions</code>.</p>
+<p><code>zueridown</code> uses Helvetica Neue LT Pro, the font of the corporate design, if it is installed on your computer: 65 Medium as regular and 85 Heavy as bold. The font is licensed and does not ship with the package. It is enough to install it for the current user, for example in Settings &gt; Personalization &gt; Fonts on Windows. If you cannot install fonts, copy the font files, named like <code>HelveticaNeueLTPro-Md.otf</code> or <code>.ttf</code>, to a folder and set <code>options(zueridown.font_path = "&lt;folder&gt;")</code>, for example in <code>.Rprofile</code>.</p>
+</div>
+<div class="section level3">
+<h3 id="check-the-installation">Check the installation<a class="anchor" aria-label="anchor" href="#check-the-installation"></a>
+</h3>
+<p><code><a href="reference/dr_zueridown.html">dr_zueridown()</a></code> checks the installation step by step, including the fonts, and renders a test document:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://statistikstadtzuerich.github.io/zueridown/">zueridown</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/dr_zueridown.html">dr_zueridown</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p>With the fonts installed, the output looks like this:</p>
+<pre class="text"><code>&gt; library(zueridown)
+&gt; dr_zueridown()
+✔ pandoc: pandoc 3.10.2.
+✔ LaTeX: XeTeX 3.141592653-2.6-0.999998 (TeX Live 2026), TinyTeX.
+✔ Fonts: HelveticaNeueLTPro-Md and HelveticaNeueLTPro-Hv installed.
+✔ Package folder: &lt;library&gt;/zueridown/indiedown.
+✔ Test render: PDF written.
+✔ zueridown is ready.
+ℹ Test document: /tmp/RtmpXXXXXX/dr_zueridown-XXXXXXXXXXXX/dr_zueridown.pdf</code></pre>
 </div>
 </div>
 <div class="section level2">
@@ -126,15 +147,15 @@
 <div class="section level2">
 <h2 id="version">Version<a class="anchor" aria-label="anchor" href="#version"></a>
 </h2>
-<p>To check your version of <code>zueridwon</code>, run:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<p>To check your version of <code>zueridown</code>, run:</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html" class="external-link">packageVersion</a></span><span class="op">(</span><span class="st">"zueridown"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="using-other-packages-from-the-zueriverse">Using other packages from the zueriverse<a class="anchor" aria-label="anchor" href="#using-other-packages-from-the-zueriverse"></a>
 </h2>
 <p>More zueri-specific packages are available on github: <a href="https://github.com/StatistikStadtZuerich/zueritheme" class="external-link"><code>zueritheme</code></a> provides a ggplot-theme that is styled according to the city’s CI/CD, <a href="https://github.com/StatistikStadtZuerich/zuericolors" class="external-link"><code>zuericolors</code></a> provides the CI/CD colors, and <a href="https://github.com/StatistikStadtZuerich/zuericssstyle" class="external-link"><code>zuericssstyle</code></a> has css for styling other types of documents such as html.</p>
-<p><code>zueritheme</code> and <code>zuericolors</code> are automatically installed with <code>zueridown</code>.</p>
+<p><code>zueritheme</code>, <code>zuericolors</code> and <code>kableExtra</code> are installed with <code>zueridown</code>.</p>
 </div>
 <div class="section level2">
 <h2 id="faq-and-troubleshooting">FAQ and Troubleshooting<a class="anchor" aria-label="anchor" href="#faq-and-troubleshooting"></a>
@@ -143,41 +164,55 @@
 <h3 id="how-to-implement-parameterized-reports">How to implement Parameterized reports?<a class="anchor" aria-label="anchor" href="#how-to-implement-parameterized-reports"></a>
 </h3>
 <p>You can use <a href="https://bookdown.org/yihui/rmarkdown/params-declare.html" class="external-link">parameters in R Markdown reports</a> using the <code>zueridown</code> template. However, two relevant conditions take place.</p>
-<p>First, it is not possible to include in the YAML r calls like <code>r params$country</code>. Therefore, if your document has a title or a subtitle using a parameter, you should use the <code>title</code> and/or <code>subtitle</code> parameters in the function <code>cd_page_title_box</code> or <code>cd_page_title_box</code> accordingly, for instance:</p>
-<pre><code><span><span class="fu"><a href="reference/cd_page_title_box.html">cd_page_title_box</a></span><span class="op">(</span></span>
-<span>  title <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"Stadt Zürich: Auswertung"</span>, <span class="va">params</span><span class="op">$</span><span class="va">country</span>, <span class="st">"verkehrszählstelle"</span>, <span class="va">params</span><span class="op">$</span><span class="va">Name</span><span class="op">)</span>,</span>
+<p>First, it is not possible to include in the YAML r calls like <code>r params$country</code>. Therefore, if your document has a title or a subtitle using a parameter, you should use the <code>title</code> and/or <code>subtitle</code> parameters in the function <code><a href="reference/cd_page_title_box.html">cd_page_title_box()</a></code> or <code><a href="reference/cd_page_title_photo.html">cd_page_title_photo()</a></code> accordingly, for instance:</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/cd_page_title_box.html">cd_page_title_box</a></span><span class="op">(</span></span>
+<span>  title <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span></span>
+<span>    <span class="st">"Stadt Zürich: Auswertung"</span>,</span>
+<span>    <span class="va">params</span><span class="op">$</span><span class="va">country</span>,</span>
+<span>    <span class="st">"verkehrszählstelle"</span>,</span>
+<span>    <span class="va">params</span><span class="op">$</span><span class="va">Name</span></span>
+<span>  <span class="op">)</span>,</span>
 <span>  title_size <span class="op">=</span> <span class="st">"40pt"</span>,</span>
 <span>  color_palette <span class="op">=</span> <span class="fu"><a href="reference/cd_color_palette.html">cd_color_palette</a></span><span class="op">(</span><span class="st">"palette1"</span><span class="op">)</span>,</span>
-<span>  <span class="op">)</span></span></code></pre>
+<span><span class="op">)</span></span></code></pre></div>
 <p>Second, you should use the <code>zueridown</code> output format to render the parameterized report. Consequently, after creating a <code>zueridown</code> template (for instance: <code>"report.Rmd"</code>) use the option <code>output_format</code> as in the following example:</p>
-<pre><code><span>  <span class="fu">rmarkdown</span><span class="fu">::</span><span class="fu"><a href="https://pkgs.rstudio.com/rmarkdown/reference/render.html" class="external-link">render</a></span><span class="op">(</span></span>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">rmarkdown</span><span class="fu">::</span><span class="fu"><a href="https://pkgs.rstudio.com/rmarkdown/reference/render.html" class="external-link">render</a></span><span class="op">(</span></span>
 <span>  input <span class="op">=</span> <span class="st">"report.Rmd"</span>,</span>
 <span>  output_format <span class="op">=</span> <span class="fu">zueridown</span><span class="fu">::</span><span class="fu"><a href="reference/zueridown.html">zueridown</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  output_file <span class="op">=</span> <span class="st">"Country_1_report.pdf"</span>,</span>
-<span>  params <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>country <span class="op">=</span> <span class="st">"Switzerland"</span>, Name <span class="op">=</span> <span class="st">"name_1"</span><span class="op">)</span><span class="op">)</span></span></code></pre>
+<span>  params <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>country <span class="op">=</span> <span class="st">"Switzerland"</span>, Name <span class="op">=</span> <span class="st">"name_1"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="how-to-implement-full-width-tables">How to implement full width tables?<a class="anchor" aria-label="anchor" href="#how-to-implement-full-width-tables"></a>
 </h3>
-<p>The option <code>full_width = T</code> in <code>kableExtra</code> uses the <code>tabu LaTeX</code> package, but this package has some problems with colors and other functionalities. To solve this <code>zueridown</code> has the function <code>full_width_tabular</code> . The function changes the <code>LaTeX</code> package <code>tabu</code> for <code>tabularx</code>. To use it properly follow next steps:</p>
+<p>The option <code>full_width = T</code> in <code>kableExtra</code> uses the <code>tabu LaTeX</code> package, but this package has some problems with colors and other functionalities. To solve this <code>zueridown</code> has the function <code><a href="reference/full_width_tabular.html">full_width_tabular()</a></code>. The function changes the <code>LaTeX</code> package <code>tabu</code> for <code>tabularx</code>. To use it properly follow next steps:</p>
 <ol style="list-style-type: decimal">
 <li>specify the chunk options: <code>```{r, out.width = "\\textwidth", results='asis', warning=FALSE}</code>.</li>
 <li>Set in the code of the table <code>full_width = T</code>
 </li>
-<li>Add the function <code>full_width_tabular</code> at the end of the code table.</li>
+<li>Add the function <code><a href="reference/full_width_tabular.html">full_width_tabular()</a></code> at the end of the code table.</li>
 </ol>
 <p><strong>Example</strong></p>
-<pre><code>
+<pre class="rmarkdown"><code>
 ```{r tab1, out.width = "\\textwidth", results='asis', warning=FALSE}
-kableExtra::kable(head(iris),
-                  col.names = gsub("[.]", " ", names(iris)),
-                  table.env='table',
-                  caption = "\\textbf{Titel der Tabelle} \\newline Untertitel der Tabelle",
-                  booktabs = T) %&gt;%
-            kable_styling(font_size = 9, full_width = T, latex_options = "HOLD_position") %&gt;%
-            row_spec(0,bold=TRUE) %&gt;%
-            row_spec(2,background="red")  %&gt;%
-            full_width_tabular()
+kableExtra::kable(
+  head(iris),
+  col.names = gsub("[.]", " ", names(iris)),
+  table.env = 'table',
+  caption = "\\textbf{Titel der Tabelle} \\newline Untertitel der Tabelle",
+  booktabs = T
+) %&gt;%
+  kable_styling(
+    font_size = 9,
+    full_width = T,
+    latex_options = "HOLD_position"
+  ) %&gt;%
+  row_spec(0, bold = TRUE) %&gt;%
+  row_spec(2, background = "red") %&gt;%
+  full_width_tabular()
 ```</code></pre>
 </div>
 </div>
@@ -202,7 +237,7 @@ kableExtra::kable(head(iris),
 <div class="section level2">
 <h2 id="getting-help">Getting help<a class="anchor" aria-label="anchor" href="#getting-help"></a>
 </h2>
-<p>If you encounter a bug, please open an issue or contact <a href="mailto:statistik@zuerich.ch" class="email">statistik@zuerich.ch</a>.</p>
+<p>If you encounter a bug, please open an issue or contact <a href="mailto:statistik@zuerich.ch">statistik@zuerich.ch</a>.</p>
 </div>
 </div>
 

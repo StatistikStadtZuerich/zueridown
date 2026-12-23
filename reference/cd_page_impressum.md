@@ -1,4 +1,4 @@
-# Title page LaTeX code
+# Impressum page
 
 Generates 'asis' LaTeX code to include the information of impressum page
 
@@ -63,8 +63,9 @@ cd_page_impressum(
 
 - photo:
 
-  TRUE or FALSE. Default TRUE. When cd_page_title_photo is used, this
-  parameter should be TRUE.
+  TRUE or FALSE. Default TRUE. When
+  [`cd_page_title_photo()`](https://statistikstadtzuerich.github.io/zueridown/reference/cd_page_title_photo.md)
+  is used, this parameter should be TRUE.
 
 - credit:
 
