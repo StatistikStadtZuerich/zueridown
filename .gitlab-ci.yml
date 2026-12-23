@@ -45,3 +45,4 @@ publish-main-prune-to-github:
     # Expanded here to avoid the semantic conflict with ".push-main" vs. "main-prune".
     - git branch -M main
     - git push -uf github main
+    
